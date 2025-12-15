@@ -31,7 +31,7 @@ export default function ResultTopBar() {
   return (
     <div className="h-16 border-b flex items-center justify-between px-6 bg-white">
 
-      {/* LEFT LOGO */}
+   
       <div className="flex items-center gap-3">
         <div
           className="w-9 h-9 text-white font-bold rounded-lg flex items-center justify-center"
@@ -44,10 +44,10 @@ export default function ResultTopBar() {
         </span>
       </div>
 
-      {/* RIGHT PROFILE */}
+  
       <div className="relative group" ref={dropdownRef}>
 
-        {/* ✅ ACCOUNT LABEL (HOVER) */}
+     
         <span
           className="
             absolute -top-7 right-0
@@ -60,7 +60,6 @@ export default function ResultTopBar() {
           Account
         </span>
 
-        {/* PROFILE ICON */}
         <img
           src={profileIcon}
           alt="profile"
@@ -68,7 +67,7 @@ export default function ResultTopBar() {
           className="w-9 h-9 rounded-full cursor-pointer"
         />
 
-        {/* DROPDOWN (CLICK BASED) */}
+    
         {open && (
           <div className="absolute right-0 mt-2 w-64 bg-white shadow-lg rounded-xl z-50 overflow-hidden">
 

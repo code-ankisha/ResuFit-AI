@@ -1,4 +1,4 @@
-// src/components/ResultCard.jsx
+
 import React from "react";
 
 export default function ResultCard({ report }) {
@@ -10,13 +10,13 @@ export default function ResultCard({ report }) {
     <div className="bg-white rounded-3xl shadow-xl p-8 mt-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-        {/* ================= MATCH SCORE ================= */}
+        
         <div className="text-center">
           <h4 className="text-xl font-semibold text-[#00366B] mb-6">
             Match Score
           </h4>
 
-          {/* Circular Progress */}
+   
           <div className="relative w-44 h-44 mx-auto">
             <svg className="w-full h-full rotate-[-90deg]">
               <circle
@@ -46,7 +46,7 @@ export default function ResultCard({ report }) {
               />
             </svg>
 
-            {/* Percentage */}
+            
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-4xl font-extrabold text-[#00366B]">
                 {hasData ? `${score}%` : "—"}
@@ -59,7 +59,7 @@ export default function ResultCard({ report }) {
           </p>
         </div>
 
-        {/* ================= MISSING KEYWORDS ================= */}
+       
         <div>
           <h4 className="text-xl font-semibold text-[#00366B] mb-6">
             Missing Keywords

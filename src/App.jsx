@@ -107,7 +107,7 @@ export default function App() {
           }
         />
 
-        {/* AUTH */}
+       
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Login />} />
       </Routes>

@@ -8,7 +8,7 @@ const About = ({ onScanClick }) => {
     <section className="w-full about-bg py-16">
       <div className="max-w-6xl mx-auto px-6">
 
-        {/* Heading */}
+       
         <h2 className="text-3xl font-bold text-center text-[#00366B] mb-4">
           About ResuFit
         </h2>
@@ -19,10 +19,10 @@ const About = ({ onScanClick }) => {
           your chances of getting shortlisted.
         </p>
 
-        {/* Feature Cards */}
+        
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-14 text-center">
 
-          {/* Card 1 */}
+        
           <div
             className="group bg-white/90 backdrop-blur rounded-xl shadow-md p-6
                        transition-all duration-300 cursor-pointer
@@ -44,7 +44,6 @@ const About = ({ onScanClick }) => {
             </p>
           </div>
 
-          {/* Card 2 */}
           <div
             className="group bg-white/90 backdrop-blur rounded-xl shadow-md p-6
                        transition-all duration-300 cursor-pointer
@@ -66,7 +65,7 @@ const About = ({ onScanClick }) => {
             </p>
           </div>
 
-          {/* Card 3 */}
+      
           <div
             className="group bg-white/90 backdrop-blur rounded-xl shadow-md p-6
                        transition-all duration-300 cursor-pointer
@@ -90,7 +89,7 @@ const About = ({ onScanClick }) => {
 
         </div>
 
-        {/* CTA Button */}
+
         <div className="text-center">
           <button
             onClick={onScanClick}

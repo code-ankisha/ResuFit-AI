@@ -12,7 +12,6 @@ export default function DashboardTopBar() {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // ✅ CLOSE DROPDOWN ON OUTSIDE CLICK
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -32,7 +31,7 @@ export default function DashboardTopBar() {
   return (
     <div className="flex items-center justify-between mb-8">
       
-      {/* LEFT TEXT (UNCHANGED) */}
+    
       <div>
         <h1 className="text-3xl font-bold text-[#00366B]">
           Welcome to ResuFit!
@@ -42,7 +41,6 @@ export default function DashboardTopBar() {
         </p>
       </div>
 
-      {/* RIGHT PROFILE */}
       <div className="relative" ref={dropdownRef}>
         <img
           src={profileIcon}
@@ -51,14 +49,14 @@ export default function DashboardTopBar() {
           className="w-10 h-10 rounded-full cursor-pointer border"
         />
 
-        {/* ✅ DROPDOWN */}
+       
         {open && (
           <div
             className="absolute right-0 mt-3 w-72
                        bg-white rounded-2xl shadow-xl
                        border overflow-hidden z-50"
           >
-            {/* EMAIL ROW */}
+          
             <div className="flex items-center gap-4 px-5 py-4 border-b">
               <div className="w-9 h-9 bg-gray-200 rounded-full flex items-center justify-center">
                 <img
@@ -72,7 +70,7 @@ export default function DashboardTopBar() {
               </span>
             </div>
 
-            {/* LOGOUT */}
+      
             <button
               onClick={handleLogout}
               className="w-full text-left px-5 py-3

@@ -30,23 +30,23 @@ export default function ResultPage() {
   return (
     <div className="relative min-h-screen bg-gray-50 overflow-hidden">
 
-      {/* 🌊 BACKGROUND */}
+    
       <img
         src={bgWave}
         alt="background"
         className="absolute bottom-0 left-0 w-full pointer-events-none"
       />
 
-      {/* TOP BAR */}
+   
       <ResultTopBar />
 
-      {/* SIDEBAR */}
+      
       <ResultSidebar
         open={sidebarOpen}
         setOpen={setSidebarOpen}
       />
 
-      {/* RESULT CONTENT */}
+     
       <main
         className={`
           relative z-10 pt-12 px-6

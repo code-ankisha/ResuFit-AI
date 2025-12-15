@@ -15,7 +15,7 @@ export default function UploadForm({ onResult, highlight }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  /* ================= FILE HANDLER ================= */
+
   const handleFile = (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -32,7 +32,6 @@ export default function UploadForm({ onResult, highlight }) {
     }
   };
 
-  /* ================= ANALYZE ================= */
   const handleAnalyze = async () => {
     setError("");
 
@@ -46,7 +45,7 @@ export default function UploadForm({ onResult, highlight }) {
       return;
     }
 
-    // 🔒 BLOCK UNAUTHENTICATED USERS
+ 
     if (!user) {
       navigate("/signup", {
         state: { resumeText, jdText },
@@ -82,10 +81,9 @@ export default function UploadForm({ onResult, highlight }) {
             : "border-gray-300 hover:shadow-2xl"
         }`}
     >
-      {/* ================= INPUTS ================= */}
+    
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        
-        {/* RESUME */}
+       
         <div>
           <label className="block text-xl font-semibold text-[#00366B] mb-3">
             Resume
@@ -101,7 +99,7 @@ export default function UploadForm({ onResult, highlight }) {
           />
         </div>
 
-        {/* JOB DESCRIPTION */}
+     
         <div>
           <label className="block text-xl font-semibold text-[#00366B] mb-3">
             Job Description
@@ -118,10 +116,10 @@ export default function UploadForm({ onResult, highlight }) {
         </div>
       </div>
 
-      {/* ================= FILE + BUTTON ================= */}
+     
       <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-6">
 
-        {/* FILE PICKER */}
+   
         <div className="flex items-center gap-4">
           <label
             className="flex items-center gap-3 px-6 py-3 bg-gray-100
@@ -145,7 +143,7 @@ export default function UploadForm({ onResult, highlight }) {
           </span>
         </div>
 
-        {/* ANALYZE BUTTON */}
+  
         <button
           onClick={handleAnalyze}
           disabled={loading}
@@ -163,7 +161,7 @@ export default function UploadForm({ onResult, highlight }) {
         </button>
       </div>
 
-      {/* ERROR */}
+    
       {error && (
         <p className="mt-4 text-sm text-red-500 text-center">
           {error}

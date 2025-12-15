@@ -8,7 +8,7 @@ import dashboardIcon from "../assets/dashboard.png";
 export default function ResultSidebar({ open, setOpen }) {
   const navigate = useNavigate();
 
-  // 🔒 Sidebar closed → navigation disabled
+ 
   const goTo = (path) => {
     if (!open) return;
     navigate(path);
@@ -17,7 +17,7 @@ export default function ResultSidebar({ open, setOpen }) {
 
   return (
     <>
-      {/* ☰ TOGGLE BUTTON */}
+     
       <button
         onClick={() => setOpen(!open)}
         className="fixed top-20 left-4 z-50
@@ -26,7 +26,7 @@ export default function ResultSidebar({ open, setOpen }) {
         <img src={menuIcon} alt="menu" className="w-6 h-6" />
       </button>
 
-      {/* SIDEBAR */}
+      
       <aside
         className={`fixed top-16 left-0
         h-[calc(100vh-4rem)]
@@ -34,10 +34,9 @@ export default function ResultSidebar({ open, setOpen }) {
         transition-all duration-300
         ${open ? "w-64" : "w-16"}`}
       >
-        {/* MENU */}
+       
         <div className="mt-24 flex flex-col gap-6 px-2">
 
-          {/* HOME */}
           <button
             onClick={() => goTo("/")}
             className={`flex items-center gap-4 px-3 py-3 rounded-lg
@@ -48,7 +47,7 @@ export default function ResultSidebar({ open, setOpen }) {
             {open && <span className="font-medium">Home</span>}
           </button>
 
-          {/* DASHBOARD */}
+         
           <button
             onClick={() => goTo("/dashboard")}
             className={`flex items-center gap-4 px-3 py-3 rounded-lg

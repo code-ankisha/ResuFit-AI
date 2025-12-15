@@ -16,13 +16,12 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-[#f6fbff]">
 
-      {/* SIDEBAR */}
+    
       <ResultSidebar
         open={sidebarOpen}
         setOpen={setSidebarOpen}
       />
 
-      {/* MAIN CONTENT */}
       <main
         className={`
           transition-all duration-300
@@ -30,10 +29,9 @@ export default function Dashboard() {
           px-10 py-10
         `}
       >
-        {/* 🔥 PAGE HEADER (NOT NAVBAR) */}
+        
         <DashboardTopBar />
 
-        {/* NEW SCAN SECTION */}
         <div className="mt-10 bg-white rounded-3xl p-8 shadow-lg">
           <h2 className="text-xl font-semibold text-[#00366B] mb-6">
             New Scan

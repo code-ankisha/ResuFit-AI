@@ -10,7 +10,7 @@ export default function NavBar({ onAboutClick }) {
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
 
-        {/* LOGO */}
+        
         <Link to="/" className="flex items-center gap-4">
           <div className="w-10 h-10 rounded-xl bg-[#00366B] flex items-center justify-center text-white font-extrabold text-lg">
             R
@@ -20,7 +20,7 @@ export default function NavBar({ onAboutClick }) {
           </span>
         </Link>
 
-        {/* LINKS */}
+        
         <div className="flex items-center gap-8 text-[16px] font-medium text-gray-700">
 
           <button
@@ -30,7 +30,6 @@ export default function NavBar({ onAboutClick }) {
             About
           </button>
 
-          {/* 🔒 USER NOT LOGGED IN */}
           {!user && (
             <>
               <Link to="/login" className="hover:text-[#00366B]">
@@ -46,7 +45,7 @@ export default function NavBar({ onAboutClick }) {
             </>
           )}
 
-          {/* ✅ USER LOGGED IN */}
+          
           {user && (
             <button
               onClick={() => navigate("/dashboard")}
