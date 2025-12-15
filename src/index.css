@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* =======================
+   HERO BACKGROUND (UNCHANGED)
+======================= */
+.hero-bg {
+  min-height: 55vh;
+  width: 100%;
+  position: relative;
+  background: url("/src/assets/background.png") top center no-repeat;
+  background-size: cover;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 60px 20px;
+}
+
+/* =======================
+   HERO TEXT (SOFT CONTINUOUS MOTION)
+======================= */
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  color: #00366B;
+  letter-spacing: 0.04em;
+
+  /* 🔁 continuous soft floating */
+  animation: floatMain 6s ease-in-out infinite;
+
+  transition: text-shadow 0.3s ease;
+}
+
+/* Glow only on hover (optional, subtle) */
+.hero-title:hover {
+  text-shadow: 0 0 10px rgba(0, 54, 107, 0.35);
+}
+
+/* =======================
+   HERO SUBTITLE (DELAYED + SOFTER)
+======================= */
+.hero-subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.15rem;
+  color: #2f4b6e;
+
+  /* slower + delayed */
+  animation: floatSub 7.5s ease-in-out infinite;
+  animation-delay: 0.8s;
+}
+
+/* =======================
+   ABOUT BACKGROUND (UNCHANGED)
+======================= */
+.about-bg {
+  background: url("/src/assets/Rectangle-36.png") top center no-repeat;
+  background-size: cover;
+}
+
+/* =======================
+   ANIMATIONS (ONLY MOTION)
+======================= */
+@keyframes floatMain {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSub {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   RESPONSIVE (UNCHANGED)
+======================= */
+@media (max-width: 768px) {
+  .hero-bg {
+    min-height: 45vh;
+    padding: 40px 16px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
+}
