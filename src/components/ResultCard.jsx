@@ -1,22 +1,19 @@
-
 import React from "react";
 
 export default function ResultCard({ report }) {
-  const hasData = !!report;
-  const score = Math.round(report?.overall ?? 0);
-  const missing = report?.missing_keywords ?? report?.suggestions ?? [];
+  const score = report?.overall ?? 0;
+  const missing = report?.missingKeywords ?? [];
 
   return (
     <div className="bg-white rounded-3xl shadow-xl p-8 mt-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-        
+      
         <div className="text-center">
           <h4 className="text-xl font-semibold text-[#00366B] mb-6">
             Match Score
           </h4>
 
-   
           <div className="relative w-44 h-44 mx-auto">
             <svg className="w-full h-full rotate-[-90deg]">
               <circle
@@ -36,20 +33,16 @@ export default function ResultCard({ report }) {
                 fill="none"
                 strokeDasharray={2 * Math.PI * 76}
                 strokeDashoffset={
-                  hasData
-                    ? 2 * Math.PI * 76 -
-                      (score / 100) * (2 * Math.PI * 76)
-                    : 2 * Math.PI * 76
+                  2 * Math.PI * 76 -
+                  (score / 100) * (2 * Math.PI * 76)
                 }
                 strokeLinecap="round"
-                className="transition-all duration-700"
               />
             </svg>
 
-            
             <div className="absolute inset-0 flex items-center justify-center">
               <span className="text-4xl font-extrabold text-[#00366B]">
-                {hasData ? `${score}%` : "—"}
+                {score}%
               </span>
             </div>
           </div>
@@ -59,28 +52,28 @@ export default function ResultCard({ report }) {
           </p>
         </div>
 
-       
+
         <div>
           <h4 className="text-xl font-semibold text-[#00366B] mb-6">
-            Missing Keywords
+            Missing Skills
           </h4>
 
-          {hasData && missing.length ? (
+          {missing.length > 0 ? (
             <div className="flex flex-wrap gap-3">
-              {missing.map((k, i) => (
+              {missing.map((skill, index) => (
                 <span
-                  key={i}
-                  className="px-4 py-2 rounded-full 
-                             bg-[#eef4fb] text-[#2f4b6e] 
+                  key={index}
+                  className="px-4 py-2 rounded-full
+                             bg-[#eef4fb] text-[#2f4b6e]
                              text-sm font-medium"
                 >
-                  {k}
+                  {skill}
                 </span>
               ))}
             </div>
           ) : (
             <p className="text-[#2f4b6e] text-sm">
-              No suggestions yet
+              No missing skills 🎉
             </p>
           )}
         </div>

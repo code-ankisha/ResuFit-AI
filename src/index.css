@@ -1,13 +1,11 @@
 @import "tailwindcss";
 
-/* =======================
-   HERO BACKGROUND (UNCHANGED)
-======================= */
+
 .hero-bg {
   min-height: 55vh;
   width: 100%;
   position: relative;
-  background: url("/src/assets/background.png") top center no-repeat;
+  background: url("/src/assets/hero_background.png") top center no-repeat;
   background-size: cover;
 
   display: flex;
@@ -18,9 +16,7 @@
   padding: 60px 20px;
 }
 
-/* =======================
-   HERO TEXT (SOFT CONTINUOUS MOTION)
-======================= */
+
 .hero-title {
   font-size: 4rem;
   font-weight: 900;

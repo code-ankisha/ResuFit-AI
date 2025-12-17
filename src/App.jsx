@@ -14,36 +14,25 @@ import Dashboard from "./pages/Dashboard";
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
+  const state = location.state;
 
-  // ✅ NavBar ONLY on landing
   const hideNavbar =
     location.pathname === "/login" ||
     location.pathname === "/signup" ||
-    location.pathname === "/result" ||
-    location.pathname === "/dashboard";
+    location.pathname === "/dashboard" ||
+    location.pathname === "/result";
 
   const uploadRef = useRef(null);
   const aboutRef = useRef(null);
-
-  // 🔥 highlight state
   const [highlightUpload, setHighlightUpload] = useState(false);
 
-  // ✅ SCROLL + HIGHLIGHT (CENTER FIX)
   const scrollToUpload = () => {
     uploadRef.current?.scrollIntoView({
       behavior: "smooth",
-      block: "center", // ⭐ THIS IS THE MAIN FIX
+      block: "center",
     });
-
     setHighlightUpload(true);
     setTimeout(() => setHighlightUpload(false), 2500);
-  };
-
-  const scrollToAbout = () => {
-    aboutRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
   };
 
   const handleResult = (report) => {
@@ -52,15 +41,13 @@ export default function App() {
 
   return (
     <>
-      {!hideNavbar && <NavBar onAboutClick={scrollToAbout} />}
+      {!hideNavbar && <NavBar onAboutClick={() => aboutRef.current?.scrollIntoView({ behavior: "smooth" })} />}
 
       <Routes>
-        {/* ================= LANDING ================= */}
         <Route
           path="/"
           element={
             <>
-              {/* HERO */}
               <section className="hero-bg text-center py-20">
                 <h1 className="hero-title">ResuFit</h1>
                 <p className="hero-subtitle">
@@ -68,18 +55,15 @@ export default function App() {
                 </p>
               </section>
 
-              {/* UPLOAD FORM */}
-              <div
-                ref={uploadRef}
-                className="max-w-5xl mx-auto px-6 py-20"
-              >
+              <div ref={uploadRef} className="max-w-5xl mx-auto px-6 py-20">
                 <UploadForm
                   onResult={handleResult}
                   highlight={highlightUpload}
+                  defaultResume={state?.resumeText}
+                  defaultJD={state?.jdText}
                 />
               </div>
 
-              {/* ABOUT */}
               <section ref={aboutRef}>
                 <About onScanClick={scrollToUpload} />
               </section>
@@ -87,7 +71,6 @@ export default function App() {
           }
         />
 
-        {/* DASHBOARD */}
         <Route
           path="/dashboard"
           element={
@@ -97,7 +80,6 @@ export default function App() {
           }
         />
 
-        {/* RESULT */}
         <Route
           path="/result"
           element={
@@ -107,7 +89,6 @@ export default function App() {
           }
         />
 
-       
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Login />} />
       </Routes>

@@ -1,3 +1,4 @@
+// src/pages/Login.jsx
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -6,6 +7,7 @@ import {
   createUserWithEmailAndPassword
 } from "firebase/auth";
 import { auth, googleProvider } from "../firebase";
+import { analyzeResume } from "../utils/api";
 
 import googleLogo from "../assets/google-logo.png";
 import bgWave from "../assets/download.svg";
@@ -15,163 +17,142 @@ export default function Login() {
   const navigate = useNavigate();
   const isSignup = location.pathname === "/signup";
 
+  
+  const fromAnalyze = location.state?.fromAnalyze;
+  const resumeText = location.state?.resumeText;
+  const jdText = location.state?.jdText;
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
- 
-  const afterAuthRedirect = () => {
-    navigate("/dashboard");
+  const afterAuthRedirect = async () => {
+    if (fromAnalyze && resumeText && jdText) {
+      try {
+        setLoading(true);
+
+        const formData = new FormData();
+        formData.append("resume", resumeText);
+        formData.append("jd", jdText);
+
+        const report = await analyzeResume(formData);
+        navigate("/result", { state: { report } });
+      } catch (err) {
+        setError("Failed to analyze resume after login.");
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      navigate("/dashboard");
+    }
   };
 
 
   const handleGoogle = async () => {
+    setError("");
     try {
       await signInWithPopup(auth, googleProvider);
-      afterAuthRedirect();
+      await afterAuthRedirect();
     } catch (err) {
-      setError(err.message);
+      console.error(err);
+      setError("Google login failed. Please allow popups and try again.");
     }
   };
 
 
   const handleSubmit = async () => {
     setError("");
-
     try {
       if (isSignup) {
         await createUserWithEmailAndPassword(auth, email, password);
       } else {
         await signInWithEmailAndPassword(auth, email, password);
       }
-      afterAuthRedirect();
+      await afterAuthRedirect();
     } catch (err) {
-      if (err.code === "auth/email-already-in-use") {
-        setError(
-          "This email is already registered. Try logging in instead."
-        );
-      } else if (err.code === "auth/user-not-found") {
-        setError("No account found. Please sign up first.");
-      } else if (err.code === "auth/wrong-password") {
-        setError("Incorrect password. Please try again.");
-      } else if (err.code === "auth/weak-password") {
-        setError("Password must be at least 6 characters.");
-      } else {
-        setError(err.message);
-      }
+      setError(err.message);
     }
   };
 
   return (
-    <div className="min-h-screen relative flex flex-col items-center justify-center bg-[#f6fbff] overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-[#f6fbff] relative">
+      <img src={bgWave} alt="" className="absolute bottom-0 w-full" />
 
-      <img
-        src={bgWave}
-        alt="background"
-        className="absolute bottom-0 left-0 w-full pointer-events-none"
-      />
+    
+      <div className="z-10 w-full max-w-md">
 
-      <div className="mb-8 flex items-center gap-3 z-10">
-        <div
-          className="w-11 h-11 rounded-xl text-white font-extrabold flex items-center justify-center"
-          style={{ backgroundColor: "#00366B" }}
-        >
-          R
-        </div>
-        <span className="text-2xl font-bold text-[#00366B]">
-          ResuFit
-        </span>
-      </div>
-
-      
-      <div className="bg-white w-full max-w-md rounded-2xl shadow-xl z-10">
-        <div className="px-8 py-6 border-b text-center">
-          <h2 className="text-2xl font-bold text-[#00366B]">
-            {isSignup ? "Sign up for ResuFit" : "Login to ResuFit"}
-          </h2>
+     
+        <div className="flex items-center justify-center gap-3 mb-6">
+          <div className="w-12 h-12 rounded-xl bg-[#00366B] flex items-center justify-center text-white font-extrabold text-xl">
+            R
+          </div>
+          <span className="text-3xl font-extrabold text-[#00366B]">
+            ResuFit
+          </span>
         </div>
 
-        <div className="px-8 py-6">
 
-       
-          {error && (
-            <div className="mb-6 p-4 border border-red-500 bg-red-50 text-red-600 rounded-lg text-sm">
-              {error}
+        <div className="bg-white rounded-2xl shadow-xl">
+          <div className="px-8 py-6 border-b text-center">
+            <h2 className="text-2xl font-bold text-[#00366B]">
+              {isSignup ? "Sign up" : "Login"} to ResuFit
+            </h2>
+          </div>
 
-              {isSignup && (
-                <div className="mt-2">
-                  <Link
-                    to="/login"
-                    className="font-semibold underline text-red-700"
-                  >
-                    Go to Login
-                  </Link>
-                </div>
-              )}
-            </div>
-          )}
+          <div className="px-8 py-6">
+            {error && (
+              <div className="mb-4 p-3 bg-red-50 text-red-600 rounded">
+                {error}
+              </div>
+            )}
 
-         
-          <button
-            onClick={handleGoogle}
-            className="w-full flex items-center justify-center gap-3
-                       border border-gray-300 rounded-lg py-3 mb-6
-                       hover:bg-blue-50 transition"
-          >
-            <img src={googleLogo} alt="Google" className="w-5 h-5" />
-            Continue with Google
-          </button>
+          
+            <button
+              type="button"
+              onClick={handleGoogle}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-3 border rounded-lg py-3 mb-6 hover:bg-blue-50"
+            >
+              <img src={googleLogo} className="w-5 h-5" alt="Google" />
+              Continue with Google
+            </button>
 
-       
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3 mb-4
-                       focus:ring-2 focus:ring-blue-200 outline-none"
-          />
+            <input
+              type="email"
+              placeholder="Email"
+              className="w-full border rounded px-4 py-3 mb-4"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-         
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="w-full border rounded-lg px-4 py-3 mb-6
-                       focus:ring-2 focus:ring-blue-200 outline-none"
-          />
+            <input
+              type="password"
+              placeholder="Password (min 6 chars)"
+              className="w-full border rounded px-4 py-3 mb-6"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
-          <button
-            onClick={handleSubmit}
-            className="w-full bg-[#00366B] text-white py-3 rounded-lg
-                       font-semibold hover:bg-[#002b55] transition"
-          >
-            {isSignup ? "Create Account" : "Login"}
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={handleSubmit}
+              disabled={loading}
+              className="w-full bg-[#00366B] text-white py-3 rounded-lg font-semibold"
+            >
+              {loading ? "Processing..." : isSignup ? "Create Account" : "Login"}
+            </button>
+          </div>
 
-   
-        <div className="pb-6 text-center text-sm text-gray-600">
-          {isSignup ? (
-            <>
-              Already have an account?{" "}
-              <Link to="/login" className="text-[#00366B] font-semibold">
-                Login
-              </Link>
-            </>
-          ) : (
-            <>
-              Don’t have an account?{" "}
-              <Link to="/signup" className="text-[#00366B] font-semibold">
-                Sign up
-              </Link>
-            </>
-          )}
+          <div className="pb-6 text-center text-sm">
+            {isSignup ? (
+              <>Already have an account? <Link to="/login" className="text-[#00366B] font-medium">Login</Link></>
+            ) : (
+              <>Don’t have an account? <Link to="/signup" className="text-[#00366B] font-medium">Sign up</Link></>
+            )}
+          </div>
         </div>
       </div>
     </div>
   );
 }
-
-

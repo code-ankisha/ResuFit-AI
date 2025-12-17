@@ -1,9 +1,7 @@
-// src/utils/api.js
 import axios from "axios";
 
 const BASE_URL = "http://127.0.0.1:5000";
 
-// Send FormData instead of JSON
 export async function analyzeResume(formData) {
   try {
     const res = await axios.post(`${BASE_URL}/match`, formData, {
@@ -13,7 +11,7 @@ export async function analyzeResume(formData) {
     });
     return res.data;
   } catch (err) {
-    console.error("API Error:", err);
+    console.error("API ERROR:", err);
     throw err;
   }
 }
